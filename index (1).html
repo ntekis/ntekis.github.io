@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athanasios Ntasios — Computer Science</title>
+<meta name="description" content="Computer science student at Democritus University of Thrace, interested in cybersecurity and personal privacy. Explore interactive computing demos.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0a13;--ink:#f2f6f7;--dim:#a1afbb;--purple:#c49aff;--panel:#15121f;--line:#30283f;--blue:#99baff;--btn:#190935}
+.light{color-scheme:light;--bg:#f8f6ff;--ink:#101d28;--dim:#534b68;--purple:#7024b4;--panel:#fff;--line:#d8cfe9;--blue:#4855ba;--btn:white}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+main,header,footer{width:min(88%,1190px);margin:auto}
+a,button{color:inherit;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
+a:hover,button:hover{color:var(--purple)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header,nav,.flex,.brand,.controls,.btn,footer,.row{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:21px;font-weight:bold;letter-spacing:-.7px}
+.brand svg{height:32px;width:40px;color:var(--purple)}
+nav{gap:34px;font-size:14px;color:var(--dim)}
+nav a:first-child{color:var(--ink)}
+.flex{gap:12px;flex-wrap:wrap}
+.btn,.square{border:1px solid var(--line);border-radius:9px;justify-content:center;gap:10px;font-size:14px;font-weight:600;min-height:44px;padding:0 18px}
+.square{display:grid;place-items:center;width:44px;padding:0}
+.btn:hover,.square:hover,.card:hover{border-color:var(--purple);transform:translateY(-2px)}
+.primary,.primary:hover{color:var(--btn);background:var(--purple);border-color:var(--purple)}
+.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:64px 0 70px}
+.label,.mono,.controls button,.tag{font:12px/1.5 'Courier New',monospace}
+.label{color:var(--purple);letter-spacing:1.7px;text-transform:uppercase;font-weight:bold;display:flex;align-items:center;gap:12px}
+.label:before{content:'';height:2px;width:24px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(62px,7.8vw,109px);line-height:.96;letter-spacing:-.059em;margin:28px 0 25px}
+em{color:var(--purple);font-style:normal}
+p{color:var(--dim);line-height:1.65}
+.intro{font-size:clamp(17px,1.42vw,20px);max-width:44ch;margin-bottom:32px}
+.hero .btn{min-height:50px;padding:0 22px}
+figure{margin:0;position:relative;min-width:0;background:radial-gradient(ellipse at center,#a147ff20,transparent 68%)}
+#art{display:block;width:100%;height:clamp(345px,31vw,440px);touch-action:pan-y;cursor:grab}
+#art:active{cursor:grabbing}
+.controls{justify-content:center;gap:10px;margin-top:8px}
+.switch{border:1px solid var(--line);padding:4px;border-radius:30px;display:flex;background:var(--panel)}
+.controls button{color:var(--dim);padding:7px 15px;border-radius:24px;font-weight:bold}
+.controls button[aria-pressed=true]{color:var(--purple);background:color-mix(in srgb,var(--purple) 12%,transparent)}
+.controls button:hover{color:var(--purple)}
+.controls .square{width:40px;min-height:40px;padding:0}
+.controls svg{width:15px;height:15px}
+section+section{padding:55px 0 70px;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,3.8vw,52px);line-height:1.13;letter-spacing:-.055em;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:18px;text-align:left;overflow:hidden;color:var(--ink);display:block}
+.card:hover{color:var(--ink)}
+.screen{display:grid;place-items:center;height:198px;background:radial-gradient(#8197a629 1px,transparent 1px) 0 0/18px 18px,linear-gradient(120deg,#241838,#141126);border-bottom:1px solid var(--line)}
+.card:nth-child(2) .screen{background-color:#171933;background-image:radial-gradient(#8197a629 1px,transparent 1px),linear-gradient(120deg,#171932,#0e1728)}
+.screen svg{width:88%;height:87%;stroke:none}
+.copy{display:block;padding:26px 28px 30px}
+.tag{color:var(--purple);letter-spacing:1px;text-transform:uppercase}
+.card:nth-child(2) .tag{color:var(--blue)}
+strong,h3{font-size:clamp(22px,2vw,29px);letter-spacing:-.04em;line-height:1.25}
+.copy .row{margin:10px 0}
+.copy .row svg{width:24px;height:24px}
+.desc{color:var(--dim);display:block}
+#education{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px}
+#education p{max-width:44ch;font-size:18px}
+.school{border-left:2px solid var(--purple);padding:4px 0 4px 24px}
+h3{margin:9px 0}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:clamp(20px,4vw,36px);border-radius:20px;width:min(92vw,650px)}
+dialog::backdrop{background:#02070ac9;backdrop-filter:blur(6px)}
+dialog p{margin:12px 0 18px}
+dialog .btn{padding:0 14px}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:9px;border-radius:8px}
+#board{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:20px 0}
+#board button{aspect-ratio:1;border-radius:3px;background:var(--line);font:bold 12px monospace}
+#board .wall{background:var(--dim)}
+#board .seen{background:color-mix(in srgb,var(--blue) 32%,var(--panel))}
+#board .path,#board .end{background:var(--purple);color:var(--btn)}
+#timeline{display:flex;gap:3px;margin:25px 0 12px}
+#timeline span{flex:1;background:var(--purple);color:var(--btn);padding:14px 0;text-align:center;border-radius:4px;font:bold 14px/2 monospace}
+#timeline .B{background:var(--blue)}
+#timeline .C{background:#ffbf81;color:#14202b}
+.mono{color:var(--dim);font-size:14px}
+.print{display:none}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;padding:54px 0 42px;gap:14px}
+h1{font-size:clamp(56px,13vw,94px)}
+#art{height:clamp(245px,60vw,380px)}
+nav{gap:16px}
+.grid,#education{grid-template-columns:minmax(0,1fr)}
+.screen{height:165px}
+}
+@media(max-width:640px){
+#education .btn{padding:0 12px}header{height:70px}nav,header .btn{display:none}
+.hero{padding-top:40px}
+.intro{font-size:17px;margin-bottom:24px}
+.hero .btn{font-size:13px;padding:0 13px;min-height:46px}
+h1{margin:20px 0}
+.label{font-size:11px;letter-spacing:1.2px}
+.controls button{padding:7px 11px}
+section+section{padding:38px 0}
+.copy{padding:20px}
+footer{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+:root{--btn:white;--ink:black;--dim:#333;--purple:#56249d;--bg:white;--panel:white;--line:#bbb;--blue:#234}
+header,footer,figure,.flex,.screen,.copy svg,dialog{display:none!important}
+main{width:100%}.hero,#education,.grid{display:block;padding:10px 0}
+h1{font-size:44px;letter-spacing:-2px}h1 br{display:none}
+h2{font-size:28px}.intro{max-width:none;margin-bottom:12px}
+section+section{padding:16px 0}.card{border:none}.copy{padding:10px 0}
+.print{display:block}.school{margin:15px 0}
+}
+</style>
+</head>
+<body id="top">
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4a4 4 0 0 0-1-3c3-.3 6-1.6 6-6a5 5 0 0 0-1-3.5A5 5 0 0 0 19 2l-4 2a14 14 0 0 0-6 0L5 2a5 5 0 0 0 0 3.5A5 5 0 0 0 4 9c0 4.4 3 5.7 6 6a4 4 0 0 0-1 3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 44 34" aria-hidden="true"><path stroke-width="4" stroke-linejoin="miter" stroke-linecap="square" d="M3 29 15 5l8 24 9-24 8 24M10 22h9"/></svg>ntekis</a>
+<nav><a href="#top">Home</a><a href="#lab">Lab</a><a href="#education">Education</a></nav>
+<div class="flex"><button id="theme" class="square" aria-label="Switch to light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<a class="btn" href="https://github.com/ntekis"><svg><use href="#gh"/></svg>GitHub</a></div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="label">Computer Science Student</div>
+<h1>Athanasios <br>Ntasios<em>.</em></h1>
+<p class="intro">I study computer science at Democritus University of Thrace in Greece. I'm interested in Cybersecurity and personal privacy.</p>
+<div class="flex"><a class="btn primary" href="#lab">Explore the lab <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+<button class="btn" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Print / Save CV</button></div>
+<p class="print">github.com/ntekis · ntekis.github.io<br>linkedin.com/in/athanasios-ntasios-62a7b3381/</p>
+</div>
+<figure>
+<canvas id="art" aria-label="Interactive wireframe. Drag horizontally to turn the model."></canvas>
+<figcaption class="controls"><div class="switch"><button aria-pressed="true">Terrain</button><button aria-pressed="false">Wave</button><button aria-pressed="false">Orbit</button></div>
+<button class="square" id="pause" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button></figcaption>
+</figure>
+</section>
+<section id="lab">
+<div class="label">Interactive lab</div>
+<h2>Under the hood<em>.</em></h2>
+<p>Two browser demos built for this site. Change the inputs and see what happens.</p>
+<div class="grid">
+<button class="card" data-open="cpu">
+<span class="screen"><svg viewBox="0 0 450 170" id="chart" aria-hidden="true"></svg></span>
+<span class="copy"><span class="tag">01 / Operating systems</span><span class="row"><strong>CPU scheduling</strong><svg><use href="#arrow"/></svg></span>
+<span class="desc">Compare how two schedulers share one CPU between three processes.</span></span></button>
+<button class="card" data-open="maze">
+<span class="screen"><svg viewBox="0 0 450 170" id="map" aria-hidden="true"></svg></span>
+<span class="copy"><span class="tag">02 / Algorithms</span><span class="row"><strong>Pathfinding</strong><svg><use href="#arrow"/></svg></span>
+<span class="desc">Place walls and watch a breadth-first search find the shortest route.</span></span></button>
+</div>
+</section>
+<section id="education">
+<div class="school"><span class="tag">Education</span><h3>Computer Science</h3><p>Democritus University of Thrace · Greece</p></div>
+<div class="flex"><a class="btn" href="https://github.com/ntekis"><svg><use href="#gh"/></svg>GitHub <svg><use href="#arrow"/></svg></a>
+<a class="btn" href="https://www.linkedin.com/in/athanasios-ntasios-62a7b3381/" rel="me noreferrer"><b style="font:bold 19px Arial;color:var(--purple)">in</b> LinkedIn <svg><use href="#arrow"/></svg></a>
+<button class="btn" id="copy">Copy site link</button></div>
+</section>
+</main>
+<footer><span>© Athanasios Ntasios</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="cpu" aria-labelledby="cpuTitle">
+<div class="row"><h3 id="cpuTitle">CPU scheduling</h3><button class="square" aria-label="Close demo" data-close>✕</button></div>
+<p>Three processes arrive together in order A, B, C. A needs 6 time units, B needs 3 and C needs 2. Switching takes no time.</p>
+<div class="flex"><select id="policy" aria-label="Scheduling policy"><option value="11">First come, first served</option><option value="2">Round robin</option></select>
+<label id="quantum" hidden>Time slice <select id="slice"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
+<div id="timeline"></div><div class="mono">Each block = 1 time unit</div><p id="results" aria-live="polite"></p>
+</dialog>
+<dialog id="maze" aria-labelledby="mazeTitle">
+<div class="row"><h3 id="mazeTitle">Pathfinding</h3><button class="square" aria-label="Close demo" data-close>✕</button></div>
+<p>Tap a square to add or remove a wall. The search moves up, down, left or right from A to B.</p>
+<div id="board"></div>
+<div class="flex"><button id="solve" class="btn primary">Run search</button><button class="btn" id="clear">Clear walls</button><button class="btn" id="reset">Reset</button></div>
+<p class="mono" id="steps" aria-live="polite"></p>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const canvas=$('#art'),ctx=canvas.getContext('2d');
+let w,h,t=0,mode=0,rotation=0,drag=null,light=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){
+ w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
+ const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()
+}
+const {sin,cos,exp,PI}=Math;
+function draw(){
+ if(!w||!h)return;
+ ctx.clearRect(0,0,w,h);
+ const s=Math.min(w/2.95,h/2.05),a=.62+rotation+.17*sin(t*.4),c=cos(a),b=sin(a);
+ ctx.save();ctx.translate(w*.5,h*.51);
+ const accent=light?'#7127c1':'#ce9aff';
+ ctx.fillStyle=accent;
+ for(let i=1;i<124;i++){
+ ctx.globalAlpha=.22+.17*sin(t*.55+i);let x=(sin(93.735*i)*.48)*w,y=cos(i*4.732)*h*.46;
+ ctx.fillRect(x,y,1.6,1.6);if(i%17===0){ctx.fillRect(x-3,y,7,1);ctx.fillRect(x,y-3,1,7)}
+ }
+ ctx.globalAlpha=1;
+ const grad=ctx.createLinearGradient(0,-s*.85,0,s*.78);
+ grad.addColorStop(0,light?'#5922a6':'#f6e5ff');grad.addColorStop(.36,accent);grad.addColorStop(.72,light?'#8940c7':'#974aed');grad.addColorStop(1,light?'#5429a2':'#6741de');
+ ctx.strokeStyle=grad;
+ const n=mode===2?72:62;
+ const rows=[];
+ for(let j=0;j<=n;j++){
+ let row=[];
+ for(let i=0;i<=n;i++){
+ let u=i/n*2-1,v=j/n*2-1,x,y,z;
+ if(mode===2){
+ const q=u*PI,r=v*PI,R=.69+.09*cos(3*q+t),m=.265+.06*sin(3*q+t);
+ x=(R+m*cos(r))*cos(q);z=(R+m*cos(r))*sin(q);y=m*sin(r)+.39*sin(2*q+t*.55);
+ }else{
+ x=u;z=v;
+ if(mode===0){
+ const peak=(p,q,k)=>exp(-k*((u-p)**2+(v-q)**2));
+ y=1.09*peak(-.14,-.12,4.7)+.62*peak(.56,-.52,10)+.47*peak(-.66,.35,9)+.34*peak(.48,.52,11)-.34;
+ y+=.061*sin(10*u+3*v+t)*cos(7*v-t*.55)+.028*sin(19*v+8*u+t*.6)+.016*cos(21*u-18*v+t);
+ }else y=.28*sin(5*u+t)*cos(4*v+t*.48)+.18*cos(5*v-t)+.13*sin(3*u+t);
+ }
+ const depth=x*b+z*c;
+ row.push([(x*c-z*b)*s,(depth*.36-y*.94)*s,depth]);
+ }
+ rows.push(row);
+ }
+ const faces=[];
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+ let p=rows[j][i],q=rows[j][i+1],r=rows[j+1][i+1],l=rows[j+1][i];
+ faces.push([p,q,r,l,p[2]+r[2]])
+ }
+ faces.sort((a,b)=>a[4]-b[4]);ctx.fillStyle=light?'#f7f0ff':'#190d2c';ctx.lineWidth=.72;
+ for(const [p,q,r,l] of faces){
+ ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.lineTo(l[0],l[1]);ctx.closePath();ctx.fill();ctx.stroke()
+ }
+ ctx.restore()
+}
+let last=0;
+function tick(now){
+ if(!paused&&!document.hidden&&!$("dialog[open]")&&canvas.getBoundingClientRect().bottom>0&&now-last>48){
+ t+=Math.min(.08,(now-last)/1000);last=now;draw()
+ }
+ requestAnimationFrame(tick)
+}
+new ResizeObserver(resize).observe(canvas);requestAnimationFrame(tick);
+canvas.onpointerdown=e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag!==null){rotation+=(e.clientX-drag)*.012;drag=e.clientX;draw()}};
+canvas.onlostpointercapture=()=>drag=null;
+all('.switch button').forEach((el,i)=>el.onclick=()=>{
+ mode=i;rotation=0;all('.switch button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));draw()
+});
+function playback(){
+ $('#pause').setAttribute('aria-label',paused?'Play motion':'Pause motion');
+ $('#pause').innerHTML=paused?'▶':'<svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>'
+}
+playback();$('#pause').onclick=()=>{paused=!paused;playback()};
+const sun=$('#theme').innerHTML;
+function theme(v){
+ light=v;document.documentElement.classList.toggle('light',light);
+ $('#theme').innerHTML=light?'<svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg>':sun;
+ $('#theme').setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');draw()
+}
+try{theme(localStorage.getItem('cv-theme')==='light')}catch{}
+$('#theme').onclick=()=>{theme(!light);try{localStorage.setItem('cv-theme',light?'light':'dark')}catch{}};
+$('#copy').onclick=async()=>{const link='https://ntekis.github.io/';try{await navigator.clipboard.writeText(link);$('#copy').textContent='Link copied';setTimeout(()=>$('#copy').textContent='Copy site link',1800)}catch{prompt('Copy site link',link)}};
+all('[data-open]').forEach(x=>x.onclick=()=>$('#'+x.dataset.open).showModal());
+all('[data-close]').forEach(x=>x.onclick=()=>x.closest('dialog').close());
+function schedule(){
+ const rr=$('#policy').value==='2',slice=rr?Number($('#slice').value):11;
+ $('#quantum').hidden=!rr;
+ let todo=[6,3,2],queue=[0,1,2],finish=[],line=[];
+ while(queue.length){
+ const i=queue.shift(),count=Math.min(slice,todo[i]);todo[i]-=count;
+ for(let k=0;k<count;k++)line.push('ABC'[i]);
+ if(todo[i])queue.push(i);else finish[i]=line.length
+ }
+ $('#timeline').innerHTML=line.map(l=>'<span class="'+l+'">'+l+'</span>').join('');
+ $('#results').textContent='Finish times: A at '+finish[0]+', B at '+finish[1]+', C at '+finish[2]+'. Average waiting time: '+((finish.reduce((a,b)=>a+b)-11)/3).toFixed(2)+' units. '+(rr?'Unfinished processes rejoin the back of the queue after each slice.':'Each process runs until it finishes.');
+}
+$('#policy').onchange=$('#slice').onchange=schedule;schedule();
+let walls,clock;
+const cells=Array.from({length:135},(_,i)=>{
+ const cell=document.createElement('button');cell.onclick=()=>{walls.has(i)?walls.delete(i):walls.add(i);board()};$('#board').append(cell);return cell
+});
+function board(){
+ clearInterval(clock);$('#steps').textContent='';
+ cells.forEach((v,i)=>{
+ v.disabled=i===61||i===73;v.textContent=i===61?'A':i===73?'B':'';
+ v.className=v.disabled?'end':walls.has(i)?'wall':'';
+ v.setAttribute('aria-label',v.textContent||'Row '+(Math.floor(i/15)+1)+', column '+(i%15+1));
+ v.setAttribute('aria-pressed',walls.has(i))
+ })
+}
+$('#reset').onclick=()=>{walls=new Set([5,20,35,50,65,80,95,40,55,70,85,100,115,130]);board()};
+$('#clear').onclick=()=>{walls=new Set();board()};$('#reset').click();
+$('#solve').onclick=()=>{
+ board();let q=[61],parent=new Map([[61,null]]);$('#steps').textContent='Searching…';
+ clock=setInterval(()=>{
+ const level=q.length;
+ for(let j=0;j<level;j++){
+ const i=q.shift();
+ if(i===73){
+ clearInterval(clock);let k=73,len=0;
+ while(k!==61){k=parent.get(k);len++;if(k!==61)cells[k].className='path'}
+ $('#steps').textContent='Shortest route: '+len+' steps. Highlighted squares show the route.';return
+ }
+ if(i!==61)cells[i].className='seen';
+ for(const n of [i-15,i+15,i-1,i+1]){
+ if(n<0||n>=135||Math.abs(n%15-i%15)>1||walls.has(n)||parent.has(n))continue;
+ parent.set(n,i);q.push(n)
+ }
+ }
+ if(!q.length){clearInterval(clock);$('#steps').textContent='No route found. Remove a wall and try again.'}
+ },75)
+};
+$('#maze').onclose=()=>clearInterval(clock);
+const colors=['#c18dff','#94adff','#ffc891'];
+let bars='';
+for(let i=0;i<3;i++){
+ const y=30+i*46;
+ bars+='<text x="15" y="'+(y+19)+'" font-family="monospace" font-size="15" fill="'+colors[i]+'">P'+(i+1)+'</text>';
+ for(let k=0;k<11;k++)bars+='<rect x="'+(55+k*34)+'" y="'+y+'" width="30" height="28" rx="4" fill="'+('AABBCCAABAA'[k]==='ABC'[i]?colors[i]:'#382b48')+'"/>'
+}
+$('#chart').innerHTML=bars;
+let tiles='';
+const path=[21,22,23,42,61,62,63,64,65,46,27,28,29,30,31,50,69,88,107,108,109,110,111];
+for(let i=0;i<133;i++){
+ const x=i%19*21+25,y=Math.floor(i/19)*21+13;
+ const color=path.includes(i)?'#a6baff':walls.has(i)||i%13===0||i%11===5?'#43527a':'#25304c';
+ tiles+='<rect x="'+x+'" y="'+y+'" width="17" height="17" rx="3" fill="'+color+'"/>';
+ if(i===21||i===111)tiles+='<circle cx="'+(x+8.5)+'" cy="'+(y+8.5)+'" r="5" fill="#192649"/>'
+}
+$('#map').innerHTML=tiles;
+</script>
+</body>
+</html>
